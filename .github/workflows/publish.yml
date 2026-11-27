@@ -1,0 +1,41 @@
+# A new version arrives on the `incoming` branch as its files cut into pieces under 50 MB (git
+# hosts refuse bigger files), plus notes and checksums; `incoming/release.env` comes last and
+# says it's complete. This puts the files back together, checks them, publishes the release
+# with fixed file names (so /releases/latest/download/<name> always gets the newest) and
+# deletes the branch.
+name: Publish a release
+
+on:
+  push:
+    branches: [incoming]
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: incoming
+      - name: Put the files together and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if [ ! -f incoming/release.env ]; then echo "not complete yet"; exit 0; fi
+          . incoming/release.env   # TAG, TITLE
+          mkdir -p out
+          while read -r name; do
+            [ -n "$name" ] || continue
+            cat incoming/"$name".part* > out/"$name"
+          done < incoming/files.txt
+          (cd out && sha256sum -c ../incoming/SHA256SUMS)
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$TAG" out/* --repo "$GITHUB_REPOSITORY" --clobber
+            gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --title "$TITLE" --notes-file incoming/notes.md --latest
+          else
+            gh release create "$TAG" out/* --repo "$GITHUB_REPOSITORY" --title "$TITLE" --notes-file incoming/notes.md --latest --target main
+          fi
+          git push origin --delete incoming
