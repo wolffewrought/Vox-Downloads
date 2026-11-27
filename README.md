@@ -4,11 +4,11 @@ Vox — an offline voice-acting recorder, cleaner and ACX mastering tool, with d
 
 These links always fetch the newest version:
 
-- **Windows installer:** https://github.com/wolffewrought/vox-downloads/releases/latest/download/Vox-setup.exe
-- **Windows, no install (one file):** https://github.com/wolffewrought/vox-downloads/releases/latest/download/Vox-portable.exe
-- **Android:** https://github.com/wolffewrought/vox-downloads/releases/latest/download/Vox-android.apk
+- **Windows installer:** https://github.com/wolffewrought/Vox-Downloads/releases/latest/download/Vox-setup.exe
+- **Windows, no install (one file):** https://github.com/wolffewrought/Vox-Downloads/releases/latest/download/Vox-portable.exe
+- **Android:** https://github.com/wolffewrought/Vox-Downloads/releases/latest/download/Vox-android.apk
 
-Every version, with what changed: [Releases](https://github.com/wolffewrought/vox-downloads/releases).
+Every version, with what changed: [Releases](https://github.com/wolffewrought/Vox-Downloads/releases).
 
 Windows may say "Windows protected your PC" the first time (the program isn't code-signed):
 choose **More info → Run anyway**. On Android, allow installs from your browser or file manager
